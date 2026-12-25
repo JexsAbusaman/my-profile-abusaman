@@ -1,51 +1,3 @@
-<?php
-declare(strict_types=1);
-
-function esc(string $value): string
-{
-    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-}
-
-$name = 'Jerick James N. Abusaman';
-$location = 'Zamboanga City, Philippines';
-$email = 'jerickjamesabusaman31802@gmail.com';
-$titles = ['Web Developer', 'Software Developer', 'Student Developer', 'Programmer & System Developer', 'Aspiring Software Engineer'];
-$introduction = "I'm {$name}, a passionate student developer and aspiring software engineer based in Zamboanga City, Philippines. I have a strong interest in web development, software engineering, and system development. I enjoy transforming ideas into practical, efficient, and user-friendly digital solutions. I continuously explore new technologies, improve my programming skills, and work on projects that challenge my creativity and problem-solving abilities.";
-$socials = [
-    'GitHub' => ['https://github.com/JexsAbusaman', 'fab fa-github'],
-    'Facebook' => ['https://www.facebook.com/Dark.Jecks', 'fab fa-facebook-f'],
-    'LinkedIn' => ['https://www.linkedin.com/in/jerick-james-abusaman-456517458/', 'fab fa-linkedin-in'],
-    'Instagram' => ['https://www.instagram.com/jex_3182/', 'fab fa-instagram'],
-];
-$skillGroups = [
-    'Programming Languages' => [
-        ['Python', 'fab fa-python'], ['HTML', 'fab fa-html5'], ['CSS', 'fab fa-css3-alt'],
-        ['JavaScript', 'fab fa-js'], ['C++', 'fas fa-code'], ['Java', 'fab fa-java'],
-        ['PHP', 'fab fa-php'], ['C#', 'fas fa-code'], ['SQL', 'fas fa-database'],
-    ],
-    'Frameworks & Tools' => [
-        ['Next.js', 'fab fa-react'], ['Bootstrap', 'fab fa-bootstrap'], ['Tailwind CSS', 'fas fa-wind'],
-    ],
-    'Additional Skills' => [
-        ['UI/UX Design', 'fas fa-bezier-curve'], ['AI Tools & Integration', 'fas fa-wand-magic-sparkles'],
-        ['Microsoft Office', 'fas fa-file-word'],
-    ],
-];
-$interests = ['Web Development', 'Software Development', 'System Development', 'UI/UX Design', 'AI Development & Integration', 'Mobile App Development'];
-$projects = [
-    ['Student Management System', 'A project focused on organizing and managing student information.', 'In Development', 'fas fa-user-graduate'],
-    ['Enrollment Management System', 'A project designed to support the enrollment process and related records.', 'In Development', 'fas fa-file-signature'],
-    ['Inventory Management System', 'A system concept for tracking items, inventory records, and stock movement.', 'In Development', 'fas fa-boxes-stacked'],
-    ['Attendance Monitoring System', 'A project concept for recording and monitoring attendance information.', 'In Development', 'fas fa-calendar-check'],
-    ['E-Commerce Website', 'An online shopping website concept with a modern storefront experience.', 'In Development', 'fas fa-cart-shopping'],
-    ['Personal Website', 'A personal web presence for presenting work, skills, and professional identity.', 'Completed', 'fas fa-globe'],
-    ['Mobile Application', 'A mobile application project currently in development.', 'In Development', 'fas fa-mobile-screen'],
-];
-$experience = [
-    ['Self-Employed Developer', 'Independent software and system development projects.', 'fas fa-laptop-code'],
-    ['Academic Development Experience', 'Programming and software projects completed or undertaken as part of university coursework.', 'fas fa-graduation-cap'],
-];
-?>
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -53,7 +5,7 @@ $experience = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfolio of Jerick James N. Abusaman, web and software developer.">
     <meta name="theme-color" content="#0A0A0A">
-    <title><?php echo esc($name); ?> | Web Developer</title>
+    <title>Jerick James N. Abusaman | Web Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -93,9 +45,13 @@ $experience = [
     <nav class="navbar container" aria-label="Primary navigation">
         <a class="brand" href="#home" aria-label="Jerick Abusaman home">JA</a>
         <div class="nav-links" id="navLinks">
-            <?php foreach (['Home'=>'home','About'=>'about','Skills'=>'skills','Projects'=>'projects','Education'=>'education','Experience'=>'experience','Contact'=>'contact'] as $label=>$id): ?>
-                <a href="#<?php echo $id; ?>" data-nav="<?php echo $id; ?>"><?php echo $label; ?></a>
-            <?php endforeach; ?>
+            <a href="#home" data-nav="home">Home</a>
+            <a href="#about" data-nav="about">About</a>
+            <a href="#skills" data-nav="skills">Skills</a>
+            <a href="#projects" data-nav="projects">Projects</a>
+            <a href="#education" data-nav="education">Education</a>
+            <a href="#experience" data-nav="experience">Experience</a>
+            <a href="#contact" data-nav="contact">Contact</a>
         </div>
         <div class="nav-actions">
             <button class="icon-button theme-toggle" type="button" aria-label="Switch to light theme"><i class="fas fa-sun"></i></button>
@@ -108,19 +64,19 @@ $experience = [
         <div class="hero-grid container">
             <div class="hero-copy reveal">
                 <p class="eyebrow"><span></span>Hello, I'm</p>
-                <h1><?php echo esc($name); ?></h1>
+                <h1>Jerick James N. Abusaman</h1>
                 <p class="typing-line"><span id="typingText"></span><span class="cursor"></span></p>
-                <p class="hero-intro"><?php echo esc($introduction); ?></p>
+                <p class="hero-intro">I'm Jerick James N. Abusaman, a passionate student developer and aspiring software engineer based in Zamboanga City, Philippines. I have a strong interest in web development, software engineering, and system development. I enjoy transforming ideas into practical, efficient, and user-friendly digital solutions. I continuously explore new technologies, improve my programming skills, and work on projects that challenge my creativity and problem-solving abilities.</p>
                 <div class="hero-actions"><a class="button button-primary" href="#projects">View Projects <i class="fas fa-arrow-right"></i></a><a class="button button-secondary" href="#contact">Contact Me</a></div>
                 <div class="hero-socials">
-                    <?php foreach ($socials as $label=>$social): ?><a href="<?php echo esc($social[0]); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc($label); ?>"><i class="<?php echo esc($social[1]); ?>"></i></a><?php endforeach; ?>
+                    <a href="https://github.com/JexsAbusaman" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="https://www.facebook.com/Dark.Jecks" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="https://www.linkedin.com/in/jerick-james-abusaman-456517458/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="https://www.instagram.com/jex_3182/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
             <div class="hero-visual reveal">
                 <div class="portrait-orbit">
                     <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-                    <div class="portrait"><img src="p1.jpg" alt="Portrait of <?php echo esc($name); ?>" width="900" height="1200"></div>
-                    <div class="location-chip"><i class="fas fa-location-dot"></i><?php echo esc($location); ?></div>
+                    <div class="portrait"><img src="p1.jpg" alt="Portrait of Jerick James N. Abusaman" width="900" height="1200"></div>
+                    <div class="location-chip"><i class="fas fa-location-dot"></i>Zamboanga City, Philippines</div>
                 </div>
             </div>
         </div>
@@ -130,13 +86,12 @@ $experience = [
         <div class="container">
             <div class="section-heading reveal"><p class="section-kicker">About Me</p><h2>Building with purpose.<br><span>Growing with curiosity.</span></h2></div>
             <div class="about-grid">
-                <div class="about-card reveal"><div class="about-mark"><i class="fas fa-code"></i></div><p><?php echo esc($introduction); ?></p></div>
+                <div class="about-card reveal"><div class="about-mark"><i class="fas fa-code"></i></div><p>I'm Jerick James N. Abusaman, a passionate student developer and aspiring software engineer based in Zamboanga City, Philippines. I have a strong interest in web development, software engineering, and system development. I enjoy transforming ideas into practical, efficient, and user-friendly digital solutions. I continuously explore new technologies, improve my programming skills, and work on projects that challenge my creativity and problem-solving abilities.</p></div>
                 <div class="about-values">
-                    <?php
-                    $values=[['fas fa-heart','Passionate Programmer','Driven by a genuine interest in building useful and practical digital solutions.'],['fas fa-layer-group','Modern Technology','Interested in exploring modern tools across web, software, and system development.'],['fas fa-pen-ruler','Thoughtful UI/UX','Focused on clear interfaces that feel approachable, responsive, and easy to use.'],['fas fa-puzzle-piece','Problem Solver','Committed to continuous learning and improving creativity and problem-solving abilities.']];
-                    foreach($values as $value): ?>
-                        <article class="value-card reveal"><i class="<?php echo esc($value[0]); ?>"></i><div><h3><?php echo esc($value[1]); ?></h3><p><?php echo esc($value[2]); ?></p></div></article>
-                    <?php endforeach; ?>
+                    <article class="value-card reveal"><i class="fas fa-heart"></i><div><h3>Passionate Programmer</h3><p>Driven by a genuine interest in building useful and practical digital solutions.</p></div></article>
+                    <article class="value-card reveal"><i class="fas fa-layer-group"></i><div><h3>Modern Technology</h3><p>Interested in exploring modern tools across web, software, and system development.</p></div></article>
+                    <article class="value-card reveal"><i class="fas fa-pen-ruler"></i><div><h3>Thoughtful UI/UX</h3><p>Focused on clear interfaces that feel approachable, responsive, and easy to use.</p></div></article>
+                    <article class="value-card reveal"><i class="fas fa-puzzle-piece"></i><div><h3>Problem Solver</h3><p>Committed to continuous learning and improving creativity and problem-solving abilities.</p></div></article>
                 </div>
             </div>
         </div>
@@ -145,11 +100,11 @@ $experience = [
         <div class="container">
             <div class="section-heading centered reveal"><p class="section-kicker">Technical Skills</p><h2>Tools &amp; <span>Technologies</span></h2></div>
             <div class="skill-groups">
-                <?php foreach($skillGroups as $group=>$skills): ?>
-                    <article class="skill-panel reveal"><h3><?php echo esc($group); ?></h3><div class="skill-list"><?php foreach($skills as $skill): ?><div class="skill-item"><i class="<?php echo esc($skill[1]); ?>"></i><span><?php echo esc($skill[0]); ?></span></div><?php endforeach; ?></div></article>
-                <?php endforeach; ?>
+                <article class="skill-panel reveal"><h3>Programming Languages</h3><div class="skill-list"><div class="skill-item"><i class="fab fa-python"></i><span>Python</span></div><div class="skill-item"><i class="fab fa-html5"></i><span>HTML</span></div><div class="skill-item"><i class="fab fa-css3-alt"></i><span>CSS</span></div><div class="skill-item"><i class="fab fa-js"></i><span>JavaScript</span></div><div class="skill-item"><i class="fas fa-code"></i><span>C++</span></div><div class="skill-item"><i class="fab fa-java"></i><span>Java</span></div><div class="skill-item"><i class="fab fa-php"></i><span>PHP</span></div><div class="skill-item"><i class="fas fa-code"></i><span>C#</span></div><div class="skill-item"><i class="fas fa-database"></i><span>SQL</span></div></div></article>
+                <article class="skill-panel reveal"><h3>Frameworks &amp; Tools</h3><div class="skill-list"><div class="skill-item"><i class="fab fa-react"></i><span>Next.js</span></div><div class="skill-item"><i class="fab fa-bootstrap"></i><span>Bootstrap</span></div><div class="skill-item"><i class="fas fa-wind"></i><span>Tailwind CSS</span></div></div></article>
+                <article class="skill-panel reveal"><h3>Additional Skills</h3><div class="skill-list"><div class="skill-item"><i class="fas fa-bezier-curve"></i><span>UI/UX Design</span></div><div class="skill-item"><i class="fas fa-wand-magic-sparkles"></i><span>AI Tools &amp; Integration</span></div><div class="skill-item"><i class="fas fa-file-word"></i><span>Microsoft Office</span></div></div></article>
             </div>
-            <div class="interests reveal"><h3>Areas of Interest</h3><div class="interest-tags"><?php foreach($interests as $interest): ?><span><?php echo esc($interest); ?></span><?php endforeach; ?></div></div>
+            <div class="interests reveal"><h3>Areas of Interest</h3><div class="interest-tags"><span>Web Development</span><span>Software Development</span><span>System Development</span><span>UI/UX Design</span><span>AI Development &amp; Integration</span><span>Mobile App Development</span></div></div>
         </div>
     </section>
     <section class="section" id="projects">
@@ -165,7 +120,13 @@ $experience = [
                 </div>
             </article>
             <div class="project-grid">
-                <?php foreach($projects as $project): ?><article class="project-card reveal"><div class="project-icon"><i class="<?php echo esc($project[3]); ?>"></i></div><div class="project-meta"><span class="status <?php echo $project[2]==='Completed'?'status-completed':'status-development'; ?>"><?php echo esc($project[2]); ?></span></div><h3><?php echo esc($project[0]); ?></h3><p><?php echo esc($project[1]); ?></p></article><?php endforeach; ?>
+                                <article class="project-card reveal"><div class="project-icon"><i class="fas fa-user-graduate"></i></div><div class="project-meta"><span class="status status-development">In Development</span></div><h3>Student Management System</h3><p>A project focused on organizing and managing student information.</p></article>
+                <article class="project-card reveal"><div class="project-icon"><i class="fas fa-file-signature"></i></div><div class="project-meta"><span class="status status-development">In Development</span></div><h3>Enrollment Management System</h3><p>A project designed to support the enrollment process and related records.</p></article>
+                <article class="project-card reveal"><div class="project-icon"><i class="fas fa-boxes-stacked"></i></div><div class="project-meta"><span class="status status-development">In Development</span></div><h3>Inventory Management System</h3><p>A system concept for tracking items, inventory records, and stock movement.</p></article>
+                <article class="project-card reveal"><div class="project-icon"><i class="fas fa-calendar-check"></i></div><div class="project-meta"><span class="status status-development">In Development</span></div><h3>Attendance Monitoring System</h3><p>A project concept for recording and monitoring attendance information.</p></article>
+                <article class="project-card reveal"><div class="project-icon"><i class="fas fa-cart-shopping"></i></div><div class="project-meta"><span class="status status-development">In Development</span></div><h3>E-Commerce Website</h3><p>An online shopping website concept with a modern storefront experience.</p></article>
+                <article class="project-card reveal"><div class="project-icon"><i class="fas fa-globe"></i></div><div class="project-meta"><span class="status status-completed">Completed</span></div><h3>Personal Website</h3><p>A personal web presence for presenting work, skills, and professional identity.</p></article>
+                <article class="project-card reveal"><div class="project-icon"><i class="fas fa-mobile-screen"></i></div><div class="project-meta"><span class="status status-development">In Development</span></div><h3>Mobile Application</h3><p>A mobile application project currently in development.</p></article>
             </div>
         </div>
     </section>
@@ -173,13 +134,14 @@ $experience = [
         <div class="container"><div class="section-heading reveal"><p class="section-kicker">Education</p><h2>Academic <span>Foundation</span></h2></div><article class="education-card reveal"><div class="education-icon"><i class="fas fa-building-columns"></i></div><div class="education-content"><span class="education-year">Fourth Year</span><h3>Bachelor of Science in Information Technology</h3><p>Zamboanga Peninsula Polytechnic State University</p></div></article></div>
     </section>
     <section class="section" id="experience">
-        <div class="container"><div class="section-heading centered reveal"><p class="section-kicker">Experience</p><h2>Learning through <span>Building</span></h2></div><div class="experience-grid"><?php foreach($experience as $item): ?><article class="experience-card reveal"><div class="experience-icon"><i class="<?php echo esc($item[2]); ?>"></i></div><h3><?php echo esc($item[0]); ?></h3><p><?php echo esc($item[1]); ?></p></article><?php endforeach; ?></div></div>
+        <div class="container"><div class="section-heading centered reveal"><p class="section-kicker">Experience</p><h2>Learning through <span>Building</span></h2></div><div class="experience-grid">                <article class="experience-card reveal"><div class="experience-icon"><i class="fas fa-laptop-code"></i></div><h3>Self-Employed Developer</h3><p>Independent software and system development projects.</p></article>
+                <article class="experience-card reveal"><div class="experience-icon"><i class="fas fa-graduation-cap"></i></div><h3>Academic Development Experience</h3><p>Programming and software projects completed or undertaken as part of university coursework.</p></article></div></div>
     </section>
     <section class="section contact-section" id="contact">
-        <div class="container"><div class="contact-card reveal"><div class="contact-copy"><p class="section-kicker">Get in Touch</p><h2>Let's build something <span>meaningful.</span></h2><p>Have a project, opportunity, or idea in mind? Feel free to reach out.</p></div><div class="contact-panel"><div class="email-row"><div class="email-icon"><i class="fas fa-envelope"></i></div><div><span>Email Address</span><a href="mailto:<?php echo esc($email); ?>"><?php echo esc($email); ?></a></div><button class="copy-button" type="button" data-copy="<?php echo esc($email); ?>"><i class="fas fa-copy"></i><span>Copy</span></button></div><div class="contact-socials"><?php foreach($socials as $label=>$social): ?><a href="<?php echo esc($social[0]); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc($label); ?>"><i class="<?php echo esc($social[1]); ?>"></i></a><?php endforeach; ?></div></div></div></div>
+        <div class="container"><div class="contact-card reveal"><div class="contact-copy"><p class="section-kicker">Get in Touch</p><h2>Let's build something <span>meaningful.</span></h2><p>Have a project, opportunity, or idea in mind? Feel free to reach out.</p></div><div class="contact-panel"><div class="email-row"><div class="email-icon"><i class="fas fa-envelope"></i></div><div><span>Email Address</span><a href="mailto:jerickjamesabusaman31802@gmail.com">jerickjamesabusaman31802@gmail.com</a></div><button class="copy-button" type="button" data-copy="jerickjamesabusaman31802@gmail.com"><i class="fas fa-copy"></i><span>Copy</span></button></div><div class="contact-socials"><a href="https://github.com/JexsAbusaman" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="https://www.facebook.com/Dark.Jecks" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="https://www.linkedin.com/in/jerick-james-abusaman-456517458/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="https://www.instagram.com/jex_3182/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a></div></div></div></div>
     </section>
 </main>
-<footer class="footer"><div class="container footer-grid"><a class="brand footer-brand" href="#home" aria-label="Back to home">JA</a><div><p class="footer-name"><?php echo esc($name); ?></p><p class="copyright">&copy; <?php echo date('Y'); ?> All rights reserved.</p></div><div class="footer-socials"><?php foreach($socials as $label=>$social): ?><a href="<?php echo esc($social[0]); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc($label); ?>"><i class="<?php echo esc($social[1]); ?>"></i></a><?php endforeach; ?></div></div><a class="back-to-top" href="#home" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a></footer>
+<footer class="footer"><div class="container footer-grid"><a class="brand footer-brand" href="#home" aria-label="Back to home">JA</a><div><p class="footer-name">Jerick James N. Abusaman</p><p class="copyright">&copy; 2026 All rights reserved.</p></div><div class="footer-socials"><a href="https://github.com/JexsAbusaman" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="https://www.facebook.com/Dark.Jecks" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="https://www.linkedin.com/in/jerick-james-abusaman-456517458/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="https://www.instagram.com/jex_3182/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a></div></div><a class="back-to-top" href="#home" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a></footer>
 <script>
 const root=document.documentElement,themeToggle=document.querySelector('.theme-toggle'),menuToggle=document.querySelector('.menu-toggle'),navLinks=document.querySelector('.nav-links'),header=document.querySelector('.site-header'),backToTop=document.querySelector('.back-to-top');
 function setTheme(theme){root.dataset.theme=theme;localStorage.setItem('portfolio-theme',theme);themeToggle.innerHTML=theme==='dark'?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';themeToggle.setAttribute('aria-label',theme==='dark'?'Switch to light theme':'Switch to dark theme');document.querySelector('meta[name="theme-color"]').setAttribute('content',theme==='dark'?'#0A0A0A':'#FAF9F6')}
@@ -187,7 +149,7 @@ setTheme(localStorage.getItem('portfolio-theme')==='light'?'light':'dark');
 themeToggle.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
 menuToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')});
 navLinks.addEventListener('click',e=>{if(e.target.matches('a')){navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false')}});
-const titles=<?php echo json_encode($titles,JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_HEX_AMP); ?>,typingText=document.querySelector('#typingText');let titleIndex=0,charIndex=0,deleting=false;
+const titles=['Web Developer','Software Developer','Student Developer','Programmer & System Developer','Aspiring Software Engineer'],typingText=document.querySelector('#typingText');let titleIndex=0,charIndex=0,deleting=false;
 function typeTitle(){if(!typingText)return;const title=titles[titleIndex];typingText.textContent=title.slice(0,charIndex);if(!deleting&&charIndex<title.length){charIndex++;setTimeout(typeTitle,70)}else if(!deleting){deleting=true;setTimeout(typeTitle,1700)}else if(charIndex>0){charIndex--;setTimeout(typeTitle,35)}else{deleting=false;titleIndex=(titleIndex+1)%titles.length;setTimeout(typeTitle,350)}}
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)typeTitle();else typingText.textContent=titles[0];
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
